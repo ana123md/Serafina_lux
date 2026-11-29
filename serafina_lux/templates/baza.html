@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Serafina Lux{% endblock %}</title>
+        <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <header><!-- Checkbox ascuns pentru meniul de pe mobil -->
+                <input type="checkbox" id="meniu-check" style="display: none;">
+            <div class="header-top">
+                <h1>Serafina Lux</h1>
+                
+                
+
+                <!-- Butonul Hamburger  -->
+                <label for="meniu-check" class="navbar-toggler">
+                    <span class="hamburger-container">
+                        <span class="line line-1"></span>
+                        <span class="line line-2"></span>
+                        <span class="line line-3"></span>
+                    </span>
+                </label>
+            </div>
+
+            <nav>
+                <!-- URL-uri salvate în variabile -->
+                {% url 'index' as url_acasa %}
+                {% url 'despre' as url_despre %}
+                {% url 'produse' as url_produse %}
+                {% url 'blog' as url_blog %}
+                {% url 'servicii' as url_servicii %}
+                {% url 'cos_virtual' as url_cos_virtual %}
+                {% url 'contact' as url_contact %}
+                {% url 'info' as url_info %}
+                {% url 'log' as url_log %}
+                {% url 'istoric' as url_istoric %}
+                {% url 'inregistrare' as url_inregistrare %}
+                {% url 'autentificare' as url_autentificare %}
+                {% url 'lista_favorite' as url_lista_favorite %}
+                {% url 'cont' as url_cont %}
+
+                <!-- Meniul principal -->
+                <ul id="meniu-principal">
+                    <!-- 1. Acasă (Are emoji pe tabletă) -->
+                    <li>
+                        <a href="{{ url_acasa }}">
+                            <span class="text_meniu">Acasă ▾</span>
+                            <span class="emoji">🏠</span>
+                        </a>
+                        <ul>
+                            <li><a href="{{ url_acasa }}#colectii">Colecții</a></li>
+                            <li><a href="{{ url_acasa }}#promotii">Promoții</a></li>
+                            <li><a href="{{ url_acasa }}#orar">Orar</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 2. Despre noi (Rămâne cu text) -->
+                    <li>
+                        <a href="{{ url_despre }}">Despre noi ▾</a>
+                        <ul>
+                            <li><a href="{{ url_despre }}#poveste">Povestea noastră</a></li>
+                            <li><a href="{{ url_despre }}#atelier">Atelier</a></li>
+                            <li><a href="{{ url_istoric }}">Istoric</a></li>
+                            <li class="has-submenu">
+                                <a href="{{ url_blog }}">Blog ▾</a>
+                                    <ul>
+                                        <li><a href="{{ url_blog }}#tendinte">Tendințe 2026</a></li>
+                            <li><a href="{{ url_blog }}#sfaturi">Sfaturi îngrijire</a></li>
+                            <li><a href="{{ url_blog }}#atitudine">Atitudine și încredere</a></li>
+                        </ul>
+                    </li>
+
+                        </ul>
+                    </li>
+
+                    <!-- 3. Produse (Rămâne cu text + Submeniu de rang 2 în lateral) -->
+                    <li>
+                        <a href="{{ url_produse }}">Produse ▾</a>
+                        <ul>
+                            <li><a href="{{ url_produse }}#inele">Inele</a></li>
+                            <li><a href="{{ url_produse }}#cercei">Cercei</a></li>
+                        
+                        
+
+                            <li><a href="{{ url_produse }}#bratari">Brățări</a></li>
+                            <li><a href="{{ url_produse }}#coliere">Coliere</a></li>
+                            <li><a href="{{ url_seturi }}#seturi">Seturi</a></li>
+                        </ul>
+                    </li>
+
+                    
+
+                    <!-- 5. Servicii (Rămâne cu text) -->
+                    <li>
+                        <a href="{{ url_servicii }}">Servicii ▾</a>
+                        <ul>
+                            <li><a href="{{ url_servicii }}#personalizare">Personalizare</a></li>
+                            <li><a href="{{ url_servicii }}#ambalare">Ambalare cadou</a></li>
+                            <li><a href="{{ url_servicii }}#felicitare">Felicitare personalizată</a></li>
+                        </ul>
+                    </li>
+
+
+                    <!-- 7. Contact (Are emoji pe tabletă) -->
+                    <li>
+                        <a href="{{ url_contact }}">
+                            <span class="text_meniu">Contact</span>
+                            <span class="emoji">📞</span>
+                        </a>
+                    </li>
+
+                    <!-- 8. Server (Rămâne cu text) -->
+                    <li>
+                        <a href="{{ url_info }}">Server ▾</a>
+                        <ul>
+                            <li><a href="{{ url_info }}">Info Server</a></li>
+                            <li><a href="{{ url_log }}">Jurnal Accesări (Log)</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- 9. Cont (Are emoji pe tabletă) -->
+                    <li>
+                        <a href="{{ url_cont }}">
+                            <span class="text_meniu">Cont ▾</span>
+                            <span class="emoji">👤</span>
+                        </a>
+                        <ul>
+                            <li><a href="{{ url_inregistrare }}">Înregistrare</a></li>
+                            <li><a href="{{ url_autentificare }}">Autentificare</a></li>
+                            <li><a href="{{ url_cos_virtual }}">Coș de cumpărături</a></li>
+                            <li><a href="{{ url_lista_favorite }}">Favorite</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </header>       
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer>
+            <hr>
+            <p><b>Adresă IP utilizator:</b> {{ request.META.REMOTE_ADDR }}</p>
+            <div class="info-firma">
+                <p><b>{{ firma_nume }}</b>
+                    (Înființată în {{ firma_an }}) — Tel: {{ firma_telefon }} | Adresă: {{ firma_adresa }}</p>
+            </div>
+        </footer>
+    </body>
+</html>

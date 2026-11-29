@@ -1,0 +1,22 @@
+{% extends 'baza.html' %}
+{% load static %}
+
+{% block title %}Acasă - Magazinul Nostru{% endblock %}
+
+{% block content %}
+<section id="colectii">
+    <h2>Colecțiile noastre de bijuterii</h2>
+    <p>Aici va fi conținutul pentru colecții...</p>
+    <img src="{% static 'imagini/poza-mare.png' %}" alt="Colecție bijuterii Serafina Lux" style="max-width: 30%; height: auto;">
+</section>
+
+<section id="promotii">
+    <h2>Promoții curente</h2>
+    <p>Reduceri speciale de sezon...</p>
+</section>
+
+<section id="orar">
+    <h2>Orar de lucru</h2>
+    <p>Luni - Vineri: 09:00 - 18:00</p>
+</section>
+{% endblock %}

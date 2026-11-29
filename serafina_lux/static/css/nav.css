@@ -1,0 +1,334 @@
+/* =========================================
+1. STILURI GENERALE ȘI DESKTOP (Implicit)
+   ========================================= */
+
+header {
+    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),  url('../imagini/banner.png');
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 10px 20px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #d4af37;
+    margin: 0;
+    font-family: serif;
+    letter-spacing: 2px;
+    font-size: 2rem;
+}
+
+#meniu-principal {
+    list-style: none;
+    display: flex;         
+    justify-content: center; 
+    align-items: center;
+    gap: 25px;
+    margin: 0;
+    padding: 50px 0;
+}
+
+#meniu-principal li {
+    position: relative; 
+}
+
+#meniu-principal a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1.05rem;
+    padding: 10px 5px;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+#meniu-principal a:hover {
+    color: #d4af37; 
+}
+
+/* =========================================
+2. DROPDOWN (SUBMENIURI PE DESKTOP)
+   ========================================= */
+
+#meniu-principal ul {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%); 
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-top: 3px solid #d4af37;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    list-style: none;
+    padding: 10px 0;
+    min-width: 200px;
+    z-index: 100;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+#meniu-principal ul a {
+    font-weight: normal;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    text-align: center;
+    color: #333333;
+    display: block;
+}
+
+#meniu-principal ul a:hover {
+    background-color: #fcfcfc;
+    color: #d4af37;
+}
+
+#meniu-principal li:hover > ul {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Submeniu de rang 2 (în lateral pe desktop și tabletă) */
+#meniu-principal li.has-submenu {
+    position: relative;
+}
+
+#meniu-principal li.has-submenu > ul {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    transform: none;
+    margin-top: -3px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#meniu-principal li.has-submenu:hover > ul {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Setări vizibilitate text/emoji pe desktop */
+.emoji {
+    display: none;
+}
+.text_meniu {
+    display: inline;
+}
+
+#meniu-principal .text_meniu, 
+#meniu-principal .emoji {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    font-weight: inherit;
+}
+
+/* =========================================
+3. BUTONUL HAMBURGER (Ascuns pe PC și Tabletă)
+   ========================================= */
+
+.navbar-toggler {
+    display: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger-container {
+    width: 30px;
+    height: 20px;
+    position: relative;
+    display: block;
+}
+
+.hamburger-container .line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #d4af37;
+    border-radius: 2px;
+    transition: background-color 0.3s;
+}
+
+.hamburger-container .line-1 { top: 0; }
+.hamburger-container .line-2 { top: 8px; }
+.hamburger-container .line-3 { top: 16px; }
+
+
+/* =========================================
+4. MEDIA QUERY: TABLETĂ (601px - 900px)
+   - Doar Acasă, Coș, Contact și Cont devin emoji
+   ========================================= */
+@media screen and (max-width: 900px) and (min-width: 601px) {
+    #meniu-principal {
+        gap: 15px;
+        padding: 5px 0;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #meniu-principal a {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
+
+    /* Transformăm în emoji DOAR elementele care au clasele */
+    a > .emoji {
+        display: inline-block !important;
+        font-size: 1.4rem !important;
+        text-align: center;
+    }
+    a > .text_meniu {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .navbar-toggler {
+        display: block;
+        margin: 0; /* Am scos margin auto ca să stea frumos lângă titlu */
+        width: 35px;
+    }
+
+    #meniu-principal {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #eeeeee;
+        margin-top: 10px;
+    }
+
+    
+
+    /* Culoare text pe mobil (altfel rămâne alb pe fundal alb) */
+    #meniu-principal a {
+        color: #333333;
+    }
+
+
+    /* CORECTAT: trece prin nav până la #meniu-principal */
+    #meniu-check:checked ~ nav #meniu-principal {
+        display: flex;
+    }
+
+    /* CORECTAT: trece prin .header-top până la .navbar-toggler */
+    #meniu-check:checked ~ .header-top .navbar-toggler .hamburger-container .line-1 {
+        animation: menu-anim 0.6s forwards;
+        animation-delay: 0.2s;
+    }
+    #meniu-check:checked ~ .header-top .navbar-toggler .hamburger-container .line-2 {
+        animation: menu-anim 0.6s forwards;
+        animation-delay: 0.4s;
+    }
+    #meniu-check:checked ~ .header-top .navbar-toggler .hamburger-container .line-3 {
+        animation: menu-anim 0.6s forwards;
+        animation-delay: 0.6s;
+    }
+
+    /* Restul regulilor tale pentru @keyframes, dropdown și .emoji/.text_meniu rămân la fel */
+
+
+@keyframes menu-anim {
+
+    0% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+        background-color: #d4af37;
+
+    }
+
+    50% {
+
+        transform: scale(1.1) rotate(5deg);
+
+        opacity: 0.6;
+
+        background-color: #cccccc;
+
+    }
+
+    100% {
+
+        transform: scale(1) rotate(0deg);
+
+        opacity: 1;
+
+        background-color: #333333;
+
+    }
+
+}
+
+
+
+/* Bonus 3: Delay-uri aplicate treptat (0.2s, 0.4s, 0.6s) */
+
+#meniu-check:checked ~ .navbar-toggler .hamburger-container .line-1 {
+
+    animation: menu-anim 0.6s forwards;
+
+    animation-delay: 0.2s;
+
+}
+
+#meniu-check:checked ~ .navbar-toggler .hamburger-container .line-2 {
+
+    animation: menu-anim 0.6s forwards;
+
+    animation-delay: 0.4s;
+
+}
+
+#meniu-check:checked ~ .navbar-toggler .hamburger-container .line-3 {
+
+    animation: menu-anim 0.6s forwards;
+
+    animation-delay: 0.6s;
+
+}
+
+
+
+/* =========================================
+
+   DROPDOWN PE MOBIL (Se transformă în listă)
+
+========================================= */
+/* Subcategoriile sunt ascunse implicit pe mobil */
+    #meniu-principal ul,
+    #meniu-principal li.has-submenu > ul {
+        display: none;
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid #d4af37;
+        background-color: transparent;
+        padding-left: 10px;
+        margin-top: 5px;
+        min-width: 100%;
+    }
+
+    /* Apar doar când apeși (sau ții mouse-ul) pe categoria părinte */
+    #meniu-principal li:hover > ul,
+    #meniu-principal li:focus-within > ul {
+        display: block;
+    } }
